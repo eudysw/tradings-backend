@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading AI Pro App</title>
+  <style>
+    :root {
+      --bg: #071019;
+      --bg-2: #0d1d2f;
+      --panel: rgba(10, 23, 36, 0.82);
+      --panel-2: rgba(15, 33, 51, 0.94);
+      --line: rgba(164, 202, 255, 0.12);
+      --text: #edf6ff;
+      --muted: #8ea6bd;
+      --primary: #2ad4ae;
+      --primary-2: #1ca38f;
+      --accent: #8fc1ff;
+      --warning: #ffbf69;
+      --danger: #ff7272;
+      --success: #79efcc;
+      --radius: 24px;
+      --shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(42, 212, 174, 0.16), transparent 24%),
+        radial-gradient(circle at top right, rgba(143, 193, 255, 0.14), transparent 22%),
+        linear-gradient(160deg, #040b12 0%, #0a1521 38%, #0b1320 100%);
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: min(1320px, calc(100% - 32px));
+      margin: 24px auto 36px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(42, 212, 174, 0.2), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(42, 212, 174, 0.1);
+      color: var(--success);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.7rem);
+      line-height: 0.95;
+      margin-top: 16px;
+      max-width: 11ch;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      align-content: start;
+    }
+
+    .mini {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .mini span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .mini strong {
+      display: block;
+      font-size: 1.8rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .panel {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-head p {
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+    }
+
+    .grid-2,
+    .grid-3 {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    form,
+    .controls {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: rgba(42, 212, 174, 0.7);
+      box-shadow: 0 0 0 3px rgba(42, 212, 174, 0.12);
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(120deg, var(--primary), var(--primary-2));
+      color: #051118;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+
+    .ghost {
+      background: rgba(143, 193, 255, 0.08);
+      color: var(--accent);
+    }
+
+    .danger {
+      background: rgba(255, 114, 114, 0.14);
+      color: #ffd1d1;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .metric strong {
+      font-size: 1.45rem;
+    }
+
+    .status {
+      min-height: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .error {
+      color: var(--danger);
+    }
+
+    .success-text {
+      color: var(--success);
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th,
+    td {
+      padding: 13px 14px;
+      text-align: left;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    th {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-size: 11px;
+    }
+
+    .trade-positive {
+      color: var(--success);
+    }
+
+    .trade-negative {
+      color: #ffb3b3;
+    }
+
+    .callout {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(143, 193, 255, 0.08);
+      border: 1px solid rgba(143, 193, 255, 0.14);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .pill.success {
+      background: rgba(42, 212, 174, 0.12);
+      color: var(--success);
+    }
+
+    .pill.warning {
+      background: rgba(255, 191, 105, 0.12);
+      color: var(--warning);
+    }
+
+    .pill.info {
+      background: rgba(143, 193, 255, 0.12);
+      color: var(--accent);
+    }
+
+    .insights {
+      display: grid;
+      gap: 12px;
+    }
+
+    .insight {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <section class="card hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Trading AI Pro App</span>
+        <h1>Painel para operar, monitorar e vender seu robô trader.</h1>
+        <p>
+          Esta interface reúne assinatura, login, configuração do bot, snapshots de mercado,
+          scheduler automático e acompanhamento de trades no mesmo app.
+        </p>
+        <div class="callout">
+          <strong id="headlineStatus">Modo protegido:</strong>
+          <p id="headlineCopy">comece em paper trading, valide a estratégia e só depois ative modo real.</p>
+        </div>
+      </div>
+      <div class="hero-grid">
+        <div class="mini">
+          <span>Status da conta</span>
+          <strong id="heroAccess">offline</strong>
+        </div>
+        <div class="mini">
+          <span>Status do robô</span>
+          <strong id="heroBot">não configurado</strong>
+        </div>
+        <div class="mini">
+          <span>Último preço</span>
+          <strong id="heroPrice">--</strong>
+        </div>
+        <div class="mini">
+          <span>Scheduler</span>
+          <strong id="heroScheduler">parado</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="stack">
+        <section class="card panel">
+          <div class="section-head">
+            <div>
+              <h2>Conta e assinatura</h2>
+              <p>Cadastre, faça login e desbloqueie o acesso premium.</p>
+            </div>
+            <span class="badge" id="sessionState">offline</span>
+          </div>
+
+          <form id="registerForm" class="controls">
+            <div class="grid-2">
+              <label>Nome completo
+                <input name="full_name" placeholder="Nome completo" required>
+              </label>
+              <label>E-mail
+                <input name="email" type="email" placeholder="Seu melhor e-mail" required>
+              </label>
+            </div>
+            <label>Senha
+              <input name="password" type="password" placeholder="Crie uma senha" required>
+            </label>
+            <button type="submit">Criar conta</button>
+          </form>
+
+          <form id="loginForm" class="controls">
+            <div class="grid-2">
+              <label>E-mail
+                <input name="email" type="email" placeholder="E-mail de acesso" required>
+              </label>
+              <label>Senha
+                <input name="password" type="password" placeholder="Sua senha" required>
+              </label>
+            </div>
+            <div class="grid-3">
+              <button type="submit">Entrar</button>
+              <button type="button" class="secondary" id="meButton">Ver perfil</button>
+              <button type="button" class="ghost" id="logoutButton">Sair</button>
+            </div>
+          </form>
+
+          <div class="grid-2">
+            <button id="checkoutButton" type="button">Liberar acesso premium</button>
+            <button id="refreshButton" type="button" class="secondary">Atualizar painel</button>
+          </div>
+
+          <div class="status" id="authStatus"></div>
+        </section>
+
+        <section class="card panel">
+          <div class="section-head">
+            <div>
+              <h2>Configuração do robô</h2>
+              <p>Defina ativo, risco, provider de IA e modo de execução.</p>
+            </div>
+            <span class="badge" id="botBadge">não configurado</span>
+          </div>
+
+          <form id="botForm">
+            <div class="grid-2">
+              <label>Ativo
+                <input name="symbol" placeholder="BTCUSDT" required>
+              </label>
+              <label>Timeframe
+                <select name="timeframe">
+                  <option value="5m">5m</option>
+                  <option value="15m" selected>15m</option>
+                  <option value="1h">1h</option>
+                  <option value="4h">4h</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid-3">
+              <label>Capital por trade
+                <input name="capital_per_trade" type="number" step="0.01" placeholder="100" required>
+              </label>
+              <label>Stop loss %
+                <input name="stop_loss_pct" type="number" step="0.1" placeholder="1.5" required>
+              </label>
+              <label>Take profit %
+                <input name="take_profit_pct" type="number" step="0.1" placeholder="3" required>
+              </label>
+            </div>
+            <div class="grid-3">
+              <label>Máximo de posições
+                <input name="max_open_positions" type="number" min="1" max="5" value="1" required>
+              </label>
+              <label>Polling em segundos
+                <input name="polling_interval_seconds" type="number" min="15" step="15" value="60" required>
+              </label>
+              <label>Modo
+                <select name="mode">
+                  <option value="paper" selected>paper</option>
+                  <option value="live">live</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid-3">
+              <label>Provider de IA
+                <select name="ai_provider">
+                  <option value="rules" selected>rules</option>
+                  <option value="webhook">webhook</option>
+                </select>
+              </label>
+              <label>Provider da corretora
+                <select name="broker_provider">
+                  <option value="paper" selected>paper</option>
+                  <option value="webhook">webhook</option>
+                </select>
+              </label>
+              <label>Auto trading
+                <select name="auto_trading_enabled">
+                  <option value="true" selected>ativado</option>
+                  <option value="false">desativado</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid-2">
+              <button type="submit">Salvar configuração</button>
+              <button type="button" class="secondary" id="loadBotButton">Carregar robô</button>
+            </div>
+          </form>
+
+          <div class="status" id="botStatus"></div>
+        </section>
+
+        <section class="card panel">
+          <div class="section-head">
+            <div>
+              <h2>Entrada de mercado</h2>
+              <p>Envie snapshot manual para alimentar o ciclo do robô.</p>
+            </div>
+            <span class="badge" id="snapshotBadge">sem snapshot</span>
+          </div>
+
+          <form id="snapshotForm">
+            <div class="grid-2">
+              <label>Preço
+                <input name="price" type="number" step="0.0001" placeholder="64500" required>
+              </label>
+              <label>Fonte
+                <input name="source" placeholder="manual" value="manual" required>
+              </label>
+            </div>
+            <div class="grid-3">
+              <label>Força da tendência
+                <input name="trend_strength" type="number" min="0" max="100" step="0.1" placeholder="74" required>
+              </label>
+              <label>Confiança da IA
+                <input name="ai_confidence" type="number" min="0" max="100" step="0.1" placeholder="81" required>
+              </label>
+              <label>Índice de volatilidade
+                <input name="volatility_index" type="number" min="0" max="100" step="0.1" placeholder="31" required>
+              </label>
+            </div>
+            <div class="grid-2">
+              <button type="submit">Salvar snapshot</button>
+              <button type="button" class="secondary" id="runCycleButton">Rodar ciclo agora</button>
+            </div>
+          </form>
+
+          <div class="status" id="snapshotStatus"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card panel">
+          <div class="section-head">
+            <div>
+              <h2>Operação ao vivo</h2>
+              <p>Controle o scheduler e acompanhe o estado do sistema.</p>
+            </div>
+            <span class="badge" id="accessBadge">aguardando login</span>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <span>Plano</span>
+              <strong id="planName">Premium IA Trader</strong>
+            </div>
+            <div class="metric">
+              <span>Status do robô</span>
+              <strong id="robotStatus">em espera</strong>
+            </div>
+            <div class="metric">
+              <span>Win rate</span>
+              <strong id="winRate">--</strong>
+            </div>
+            <div class="metric">
+              <span>Mercados</span>
+              <strong id="markets">--</strong>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <button id="startSchedulerButton" type="button">Iniciar scheduler</button>
+            <button id="stopSchedulerButton" type="button" class="danger">Parar scheduler</button>
+            <button id="overviewButton" type="button" class="secondary">Recarregar overview</button>
+          </div>
+
+          <div class="callout">
+            <strong id="schedulerState">Scheduler parado</strong>
+            <p id="schedulerMeta" class="muted">Sem execuções registradas.</p>
+          </div>
+
+          <div class="status" id="dashboardStatus"></div>
+        </section>
+
+        <section class="card panel">
+          <div class="section-head">
+            <div>
+              <h2>Insights e último snapshot</h2>
+              <p>Resumo do painel premium e do mercado mais recente.</p>
+            </div>
+            <span class="badge" id="signalBadge">sem sinal</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="metric">
+              <span>Ativo</span>
+              <strong id="botSymbol">--</strong>
+            </div>
+            <div class="metric">
+              <span>Timeframe</span>
+              <strong id="botTimeframe">--</strong>
+            </div>
+            <div class="metric">
+              <span>Último sinal</span>
+              <strong id="botSignal">--</strong>
+            </div>
+          </div>
+
+          <div class="insights" id="insights">
+            <div class="insight">
+              <h3>Pronto para configurar</h3>
+              <p>Salve o robô, envie um snapshot e ligue o scheduler para começar os testes.</p>
+              <span class="pill info">setup</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card panel">
+          <div class="section-head">
+            <div>
+              <h2>Posições abertas</h2>
+              <p>Trades monitorados pelo robô neste momento.</p>
+            </div>
+            <span class="badge" id="openTradesCount">0 abertas</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ativo</th>
+                  <th>Lado</th>
+                  <th>Entrada</th>
+                  <th>Atual</th>
+                  <th>Stop</th>
+                  <th>Take</th>
+                  <th>PnL</th>
+                </tr>
+              </thead>
+              <tbody id="openTradesBody">
+                <tr><td colspan="7" class="muted">Nenhuma posição aberta.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card panel">
+          <div class="section-head">
+            <div>
+              <h2>Trades encerrados</h2>
+              <p>Últimos fechamentos para validar a estratégia.</p>
+            </div>
+            <span class="badge" id="closedTradesCount">0 fechados</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ativo</th>
+                  <th>Lado</th>
+                  <th>Entrada</th>
+                  <th>Saída</th>
+                  <th>PnL</th>
+                  <th>Fechado em</th>
+                </tr>
+              </thead>
+              <tbody id="closedTradesBody">
+                <tr><td colspan="6" class="muted">Ainda sem trades encerrados.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tokenKey = "trading_ai_token";
+    let currentUser = null;
+    let currentBot = null;
+
+    const authStatus = document.getElementById("authStatus");
+    const botStatus = document.getElementById("botStatus");
+    const snapshotStatus = document.getElementById("snapshotStatus");
+    const dashboardStatus = document.getElementById("dashboardStatus");
+
+    function setStatus(element, message, isError = false, isSuccess = false) {
+      element.textContent = message;
+      element.className = "status";
+      if (isError) element.classList.add("error");
+      if (isSuccess) element.classList.add("success-text");
+    }
+
+    function getToken() {
+      return localStorage.getItem(tokenKey);
+    }
+
+    function setToken(token) {
+      localStorage.setItem(tokenKey, token);
+    }
+
+    function clearToken() {
+      localStorage.removeItem(tokenKey);
+      currentUser = null;
+      currentBot = null;
+      document.getElementById("sessionState").textContent = "offline";
+      document.getElementById("accessBadge").textContent = "aguardando login";
+      document.getElementById("heroAccess").textContent = "offline";
+    }
+
+    async function api(path, options = {}) {
+      const token = getToken();
+      const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      };
+
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const response = await fetch(path, { ...options, headers });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || "Falha na requisição.");
+      return data;
+    }
+
+    function formatNumber(value, digits = 2) {
+      if (value === null || value === undefined || value === "") return "--";
+      return Number(value).toLocaleString("pt-BR", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+    }
+
+    function formatPnl(value) {
+      if (value === null || value === undefined) return "--";
+      const numeric = Number(value);
+      return `${numeric > 0 ? "+" : ""}${numeric.toFixed(2)}%`;
+    }
+
+    function updateHero(bot, overview = null, scheduler = null) {
+      document.getElementById("heroAccess").textContent = currentUser?.has_paid_access ? "premium ativo" : "acesso pendente";
+      document.getElementById("heroBot").textContent = bot ? bot.status : "não configurado";
+      document.getElementById("heroPrice").textContent = overview?.latest_snapshot ? formatNumber(overview.latest_snapshot.price, 4) : "--";
+      document.getElementById("heroScheduler").textContent = scheduler?.is_running ? "rodando" : "parado";
+      document.getElementById("headlineStatus").textContent = bot?.mode === "live" ? "Modo live:" : "Modo protegido:";
+      document.getElementById("headlineCopy").textContent = bot?.mode === "live"
+        ? "acompanhe logs, corretora e gestão de risco com cuidado extra."
+        : "comece em paper trading, valide a estratégia e só depois ative modo real.";
+    }
+
+    async function loadMe() {
+      currentUser = await api("/auth/me");
+      document.getElementById("sessionState").textContent = `logado como ${currentUser.full_name}`;
+      document.getElementById("accessBadge").textContent = currentUser.has_paid_access ? "acesso ativo" : "acesso pendente";
+      document.getElementById("heroAccess").textContent = currentUser.has_paid_access ? "premium ativo" : "acesso pendente";
+      return currentUser;
+    }
+
+    async function loadDashboard() {
+      try {
+        const dashboard = await api("/dashboard/overview");
+        document.getElementById("planName").textContent = dashboard.plan_name;
+        document.getElementById("robotStatus").textContent = dashboard.robot_status;
+        document.getElementById("winRate").textContent = dashboard.win_rate_estimate;
+        document.getElementById("markets").textContent = dashboard.monitored_markets;
+        document.getElementById("insights").innerHTML = dashboard.insights.map((item) => `
+          <div class="insight">
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            <span class="pill ${item.tone}">${item.tone}</span>
+          </div>
+        `).join("");
+        setStatus(dashboardStatus, "Dashboard premium carregado.", false, true);
+      } catch (error) {
+        const preview = await api("/dashboard/preview");
+        document.getElementById("robotStatus").textContent = preview.bot_status || "não configurado";
+        document.getElementById("accessBadge").textContent = preview.access_status;
+        setStatus(dashboardStatus, preview.message);
+      }
+    }
+
+    async function loadBot() {
+      try {
+        currentBot = await api("/trading/bot");
+        document.getElementById("botBadge").textContent = `${currentBot.symbol} ${currentBot.mode}`;
+        document.getElementById("botSymbol").textContent = currentBot.symbol;
+        document.getElementById("botTimeframe").textContent = currentBot.timeframe;
+        document.getElementById("botSignal").textContent = currentBot.last_signal || "--";
+        document.getElementById("signalBadge").textContent = currentBot.last_signal || "sem sinal";
+        document.getElementById("robotStatus").textContent = currentBot.status;
+        fillBotForm(currentBot);
+        setStatus(botStatus, "Configuração do robô carregada.", false, true);
+        return currentBot;
+      } catch (error) {
+        currentBot = null;
+        document.getElementById("botBadge").textContent = "não configurado";
+        document.getElementById("botSymbol").textContent = "--";
+        document.getElementById("botTimeframe").textContent = "--";
+        document.getElementById("botSignal").textContent = "--";
+        document.getElementById("signalBadge").textContent = "sem sinal";
+        setStatus(botStatus, error.message, true);
+        return null;
+      }
+    }
+
+    function fillBotForm(bot) {
+      const form = document.getElementById("botForm");
+      form.symbol.value = bot.symbol;
+      form.timeframe.value = bot.timeframe;
+      form.capital_per_trade.value = bot.capital_per_trade;
+      form.stop_loss_pct.value = bot.stop_loss_pct;
+      form.take_profit_pct.value = bot.take_profit_pct;
+      form.max_open_positions.value = bot.max_open_positions;
+      form.polling_interval_seconds.value = bot.polling_interval_seconds;
+      form.mode.value = bot.mode;
+      form.ai_provider.value = bot.ai_provider;
+      form.broker_provider.value = bot.broker_provider;
+      form.auto_trading_enabled.value = String(bot.auto_trading_enabled);
+    }
+
+    function renderTrades(targetId, trades, emptyText, columns) {
+      const tbody = document.getElementById(targetId);
+      if (!trades.length) {
+        tbody.innerHTML = `<tr><td colspan="${columns}" class="muted">${emptyText}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = trades.map((trade) => `
+        <tr>
+          <td>${trade.symbol}</td>
+          <td>${trade.side}</td>
+          <td>${formatNumber(trade.entry_price, 4)}</td>
+          ${targetId === "openTradesBody" ? `
+            <td>${formatNumber(trade.current_price, 4)}</td>
+            <td>${formatNumber(trade.stop_loss_price, 4)}</td>
+            <td>${formatNumber(trade.take_profit_price, 4)}</td>
+            <td class="${trade.pnl_percent >= 0 ? "trade-positive" : "trade-negative"}">${formatPnl(trade.pnl_percent)}</td>
+          ` : `
+            <td>${formatNumber(trade.current_price, 4)}</td>
+            <td class="${trade.pnl_percent >= 0 ? "trade-positive" : "trade-negative"}">${formatPnl(trade.pnl_percent)}</td>
+            <td>${trade.closed_at || "--"}</td>
+          `}
+        </tr>
+      `).join("");
+    }
+
+    function renderScheduler(scheduler, pollingFallback = 60) {
+      const state = document.getElementById("schedulerState");
+      const meta = document.getElementById("schedulerMeta");
+      if (!scheduler) {
+        state.textContent = "Scheduler parado";
+        meta.textContent = `Sem execuções registradas. Intervalo padrão: ${pollingFallback}s`;
+        updateHero(currentBot, null, { is_running: false });
+        return;
+      }
+
+      state.textContent = scheduler.is_running ? "Scheduler em execução" : "Scheduler parado";
+      meta.textContent = `Intervalo ${scheduler.polling_interval_seconds}s | último run: ${scheduler.last_run_at || "--"} | próximo: ${scheduler.next_run_at || "--"}${scheduler.last_error ? ` | erro: ${scheduler.last_error}` : ""}`;
+      updateHero(currentBot, null, scheduler);
+    }
+
+    async function loadOverview() {
+      try {
+        const overview = await api("/trading/overview");
+        currentBot = overview.bot;
+        document.getElementById("botBadge").textContent = `${overview.bot.symbol} ${overview.bot.mode}`;
+        document.getElementById("botSymbol").textContent = overview.bot.symbol;
+        document.getElementById("botTimeframe").textContent = overview.bot.timeframe;
+        document.getElementById("botSignal").textContent = overview.bot.last_signal || "--";
+        document.getElementById("signalBadge").textContent = overview.bot.last_signal || "sem sinal";
+        document.getElementById("snapshotBadge").textContent = overview.latest_snapshot ? `snapshot ${overview.latest_snapshot.source}` : "sem snapshot";
+        document.getElementById("heroPrice").textContent = overview.latest_snapshot ? formatNumber(overview.latest_snapshot.price, 4) : "--";
+        document.getElementById("heroBot").textContent = overview.bot.status;
+        document.getElementById("openTradesCount").textContent = `${overview.open_trades.length} abertas`;
+        document.getElementById("closedTradesCount").textContent = `${overview.recent_closed_trades.length} fechados`;
+        renderTrades("openTradesBody", overview.open_trades, "Nenhuma posição aberta.", 7);
+        renderTrades("closedTradesBody", overview.recent_closed_trades, "Ainda sem trades encerrados.", 6);
+        renderScheduler(overview.scheduler, overview.bot.polling_interval_seconds);
+        updateHero(overview.bot, overview, overview.scheduler);
+        fillBotForm(overview.bot);
+        setStatus(dashboardStatus, "Overview operacional atualizado.", false, true);
+        return overview;
+      } catch (error) {
+        renderTrades("openTradesBody", [], "Nenhuma posição aberta.", 7);
+        renderTrades("closedTradesBody", [], "Ainda sem trades encerrados.", 6);
+        setStatus(dashboardStatus, error.message, true);
+        return null;
+      }
+    }
+
+    async function refreshAll() {
+      if (!getToken()) return;
+      try {
+        await loadMe();
+        await loadDashboard();
+        await loadBot();
+        await loadOverview();
+      } catch (error) {
+        setStatus(authStatus, error.message, true);
+      }
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      try {
+        await api("/auth/register", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: form.get("full_name"),
+            email: form.get("email"),
+            password: form.get("password"),
+          }),
+        });
+        setStatus(authStatus, "Conta criada com sucesso. Agora faça login.", false, true);
+        event.currentTarget.reset();
+      } catch (error) {
+        setStatus(authStatus, error.message, true);
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      try {
+        const data = await api("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            email: form.get("email"),
+            password: form.get("password"),
+          }),
+        });
+        setToken(data.access_token);
+        await refreshAll();
+        setStatus(authStatus, "Login realizado com sucesso.", false, true);
+      } catch (error) {
+        setStatus(authStatus, error.message, true);
+      }
+    });
+
+    document.getElementById("meButton").addEventListener("click", async () => {
+      try {
+        const me = await loadMe();
+        setStatus(authStatus, `Conta: ${me.full_name} | premium: ${me.has_paid_access ? "sim" : "não"}`, false, true);
+      } catch (error) {
+        setStatus(authStatus, error.message, true);
+      }
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      clearToken();
+      setStatus(authStatus, "Sessão encerrada.");
+    });
+
+    document.getElementById("checkoutButton").addEventListener("click", async () => {
+      try {
+        const data = await api("/billing/checkout", { method: "POST" });
+        window.location.href = data.url;
+      } catch (error) {
+        setStatus(authStatus, error.message, true);
+      }
+    });
+
+    document.getElementById("refreshButton").addEventListener("click", refreshAll);
+    document.getElementById("overviewButton").addEventListener("click", loadOverview);
+    document.getElementById("loadBotButton").addEventListener("click", loadBot);
+
+    document.getElementById("botForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      try {
+        const bot = await api("/trading/bot", {
+          method: "POST",
+          body: JSON.stringify({
+            symbol: form.symbol.value,
+            timeframe: form.timeframe.value,
+            capital_per_trade: Number(form.capital_per_trade.value),
+            max_open_positions: Number(form.max_open_positions.value),
+            stop_loss_pct: Number(form.stop_loss_pct.value),
+            take_profit_pct: Number(form.take_profit_pct.value),
+            auto_trading_enabled: form.auto_trading_enabled.value === "true",
+            mode: form.mode.value,
+            polling_interval_seconds: Number(form.polling_interval_seconds.value),
+            ai_provider: form.ai_provider.value,
+            broker_provider: form.broker_provider.value,
+          }),
+        });
+        currentBot = bot;
+        await loadBot();
+        await loadOverview();
+        setStatus(botStatus, "Configuração salva com sucesso.", false, true);
+      } catch (error) {
+        setStatus(botStatus, error.message, true);
+      }
+    });
+
+    document.getElementById("snapshotForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      try {
+        const snapshot = await api("/trading/market-snapshot", {
+          method: "POST",
+          body: JSON.stringify({
+            price: Number(form.price.value),
+            trend_strength: Number(form.trend_strength.value),
+            ai_confidence: Number(form.ai_confidence.value),
+            volatility_index: Number(form.volatility_index.value),
+            source: form.source.value,
+          }),
+        });
+        document.getElementById("snapshotBadge").textContent = `snapshot ${snapshot.source}`;
+        document.getElementById("heroPrice").textContent = formatNumber(snapshot.price, 4);
+        setStatus(snapshotStatus, "Snapshot salvo com sucesso.", false, true);
+        await loadOverview();
+      } catch (error) {
+        setStatus(snapshotStatus, error.message, true);
+      }
+    });
+
+    document.getElementById("runCycleButton").addEventListener("click", async () => {
+      const form = document.getElementById("snapshotForm");
+      try {
+        const result = await api("/trading/run-cycle", {
+          method: "POST",
+          body: JSON.stringify({
+            price: Number(form.price.value),
+            trend_strength: Number(form.trend_strength.value),
+            ai_confidence: Number(form.ai_confidence.value),
+            volatility_index: Number(form.volatility_index.value),
+            source: form.source.value,
+          }),
+        });
+        setStatus(snapshotStatus, `Ciclo executado: ${result.action} | sinal ${result.signal}.`, false, true);
+        await loadOverview();
+      } catch (error) {
+        setStatus(snapshotStatus, error.message, true);
+      }
+    });
+
+    document.getElementById("startSchedulerButton").addEventListener("click", async () => {
+      try {
+        const interval = Number(document.getElementById("botForm").polling_interval_seconds.value || 60);
+        const scheduler = await api("/trading/scheduler/start", {
+          method: "POST",
+          body: JSON.stringify({ polling_interval_seconds: interval }),
+        });
+        renderScheduler(scheduler, interval);
+        setStatus(dashboardStatus, "Scheduler iniciado com sucesso.", false, true);
+      } catch (error) {
+        setStatus(dashboardStatus, error.message, true);
+      }
+    });
+
+    document.getElementById("stopSchedulerButton").addEventListener("click", async () => {
+      try {
+        const scheduler = await api("/trading/scheduler/stop", { method: "POST" });
+        renderScheduler(scheduler, currentBot?.polling_interval_seconds || 60);
+        setStatus(dashboardStatus, "Scheduler parado.", false, true);
+      } catch (error) {
+        setStatus(dashboardStatus, error.message, true);
+      }
+    });
+
+    if (getToken()) {
+      refreshAll();
+    } else {
+      clearToken();
+    }
+  </script>
+</body>
+</html>

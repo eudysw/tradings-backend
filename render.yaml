@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: trading-ai-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 120
+      - key: LIVE_TRADING_ENABLED
+        value: false
+      - key: DATABASE_PATH
+        value: trading.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: STRIPE_KEY
+        sync: false
+      - key: STRIPE_PRICE_ID
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: AI_SIGNAL_WEBHOOK_URL
+        sync: false
+      - key: BROKER_ORDER_WEBHOOK_URL
+        sync: false
